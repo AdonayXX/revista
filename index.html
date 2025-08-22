@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Literaria - Generación del Desencanto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 2.5cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Header de la revista */
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .university {
+            font-size: 14pt;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .title {
+            font-size: 28pt;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 18pt;
+            margin: 10px 0;
+            font-style: italic;
+        }
+        
+        .date {
+            font-size: 12pt;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+        
+        /* Contenido principal */
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2a5298;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .subsection {
+            margin-bottom: 25px;
+        }
+        
+        .subsection-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #2a5298;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid #1e3c72;
+        }
+        
+        .text {
+            font-size: 11pt;
+            text-align: justify;
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+        
+        .text p {
+            margin-bottom: 12pt;
+        }
+        
+        /* Estilo especial para citas */
+        .quote {
+            background: #f8f9fa;
+            border-left: 5px solid #2a5298;
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        /* Lista de características */
+        .characteristics-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .characteristics-list ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .characteristics-list li {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #1e3c72;
+        }
+        
+        .characteristics-list strong {
+            color: #1e3c72;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12pt;
+        }
+        
+        /* Personajes */
+        .character {
+            background: #f0f4f8;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 5px solid #2a5298;
+        }
+        
+        .character-name {
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 12pt;
+            margin-bottom: 8px;
+        }
+        
+        /* Bibliografía */
+        .bibliography {
+            background: #fafbfc;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 3px solid #1e3c72;
+        }
+        
+        .bibliography-title {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .bibliography-entry {
+            margin-bottom: 12pt;
+            padding-left: 36pt;
+            text-indent: -36pt;
+            font-size: 11pt;
+            line-height: 2;
+        }
+        
+        /* Elementos decorativos */
+        .decorative-line {
+            height: 2px;
+            background: linear-gradient(to right, #1e3c72, #2a5298, #1e3c72);
+            margin: 20px 0;
+            border-radius: 1px;
+        }
+        
+        /* Áreas para imágenes */
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed #2a5298;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-placeholder-text {
+            color: #2a5298;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .image-placeholder.large {
+            height: 300px;
+        }
+        
+        .image-placeholder.small {
+            height: 150px;
+        }
+        
+        .image-placeholder.portrait {
+            height: 250px;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+        
+        /* Área de imagen en portada */
+        .header-image {
+            width: 100%;
+            height: 150px;
+            border: 2px dashed rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.1);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .header-image-text {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        @media print {
+            .image-placeholder, .header-image {
+                border: 2px dashed #666 !important;
+                background: #f9f9f9 !important;
+            }
+            
+            .image-placeholder-text, .header-image-text {
+                color: #666 !important;
+            }
+        }
+        
+        /* Botón de exportar PDF */
+        .export-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .export-button:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 60, 114, 0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 20pt;
+            }
+        }
+        
+        /* Estilos para impresión PDF */
+        @media print {
+            body {
+                background: white !important;
+                font-size: 11pt;
+                line-height: 1.5;
+                color: black !important;
+            }
+            
+            .container {
+                box-shadow: none;
+                max-width: none;
+                background: white !important;
+            }
+            
+            .header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 3px solid #000;
+            }
+            
+            .header::before {
+                display: none !important;
+            }
+            
+            .university, .title, .subtitle, .date {
+                color: black !important;
+                text-shadow: none !important;
+            }
+            
+            .section-title {
+                color: black !important;
+                border-bottom: 3px solid #000 !important;
+            }
+            
+            .subsection-title {
+                color: black !important;
+                border-left: 4px solid #000 !important;
+            }
+            
+            .export-button {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                page-break-after: avoid;
+            }
+            
+            .subsection-title {
+                page-break-after: avoid;
+            }
+            
+            .quote {
+                border-left: 5px solid #000 !important;
+                background: #f5f5f5 !important;
+            }
+            
+            .characteristics-list li {
+                border-left: 4px solid #000 !important;
+                background: #f9f9f9 !important;
+            }
+            
+            .character {
+                border-left: 5px solid #000 !important;
+                background: #f5f5f5 !important;
+            }
+            
+            .character-name {
+                color: black !important;
+            }
+            
+            .bibliography {
+                border-top: 3px solid #000 !important;
+                background: white !important;
+            }
+            
+            .bibliography-title {
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="export-button" onclick="window.print()">📄 Exportar PDF</button>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="university">Editorial | Universidad Técnica Nacional | Costa Rica</div>
+                <h1 class="title">Generación del Desencanto</h1>
+                <h2 class="subtitle">1980-2015</h2>
+                
+            
+                
+                <h3 class="subtitle">Cierto Azul de Fernando Contreras</h3>
+                <div class="date">Agosto 2025</div>
+            </div>
+        </header>
+
+        <!-- Contenido Principal -->
+        <main class="content">
+            <!-- Primera Sección -->
+            <section class="section">
+                <h2 class="section-title">Primera Sección: Fundamentos Teóricos</h2>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">A. Concepto de Literatura</h3>
+                    <div class="text">
+                        <p>La Generación del Desencanto, desarrollada entre 1980 y 2015, redefinió la concepción literaria en América Latina al abandonar el realismo social y apostar por la subjetividad, la fragmentación y la hibridez de géneros. La literatura se entendió como un espacio crítico y reflexivo frente a las tensiones socioculturales, orientado a cuestionar certezas y visibilizar la otredad.</p>
+                        
+                        <p>Como señala Pozuelo Yvancos (2010), la literatura dejó de ser solo representación para convertirse en un acto de resistencia y creación de sentido. Un ejemplo de esta renovación se aprecia en <em>Cierto Azul</em> de Fernando Contreras, donde un narrador felino narra experiencias de marginalidad y libertad, utilizando el jazz como metáfora de improvisación y supervivencia (Contreras, 2009).</p>
+                        
+                        <p>De este modo, la literatura en esta etapa se concibió como práctica plural y performativa, en la que, como indica Barthes (1987), el lector asume un rol activo en la construcción de significados abiertos y dinámicos.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">B. Concepto e Importancia de la Generación Literaria Asignada</h3>
+                    
+                    <!-- Área para imagen de la generación literaria -->
+                    <div class="image-placeholder">
+                        <div class="image-placeholder-text">
+                            <img src="./img/imagen1.jpg" alt="imagen1" style="height: 250px; width: auto;">
+                        </div>
+                    </div>
+                    
+                    <div class="text">
+                        <p>En la periodización más usada para la literatura costarricense, "Generación del desencanto" (también llamada posmodernidad/posvanguardia) nombra el viraje que, desde los años 80, desplaza el realismo nacional-popular hacia escrituras urbanas, híbridas e intertextuales, de tono crítico y escéptico frente a los grandes metarrelatos de identidad (Quesada Soto, 2000; Montero Rodríguez, 2003).</p>
+                        
+                        <p>Se privilegian procedimientos como la ironía, la parodia, la mezcla de registros y la fragmentación, con personajes marginados y subjetividades en crisis dentro de un contexto de globalización y neoliberalismo; en la historiografía también se sintetiza como el paso "de la utopía al desencanto" (Rojas & Ovares, 1995).</p>
+                        
+                        <p>Esta generación reconfigura el canon: desplaza el imaginario rural hegemónico, consolida la ciudad como escenario simbólico, amplía voces (mujeres, sectores subalternos, afrodescendientes) y desacraliza mitos nacionales mediante recursos posmodernos; con ello renueva temas, formas y públicos de la narrativa costarricense de fin de siglo (Quesada Soto, 2000; Montero Rodríguez, 2003).</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">E. Presencia de los Rasgos Literarios, Educación e Historia Costarricense</h3>
+                    <div class="text">
+                        <p>Publicada en 2009, <em>Cierto Azul</em> de Fernando Contreras se enmarca en la Generación del Desencanto, un movimiento literario que se distanció de las visiones idealizadas de la nación costarricense. Aunque la obra no exalta un imaginario patriótico, está profundamente conectada con el contexto del país, especialmente en el ámbito educativo, donde se ha convertido en lectura obligatoria en los programas del MEP.</p>
+                        
+                        <p>Su inclusión en las aulas refleja un cambio pedagógico que prioriza el cuestionamiento del entorno y la reflexión sobre dilemas sociales modernos, enseñando a través de la crítica en lugar de la exaltación. La novela también es un testimonio de la historia reciente de Costa Rica, capturando el desencanto de una sociedad que ha dejado atrás las utopías del siglo XX para enfrentar los desafíos de la globalización, la desigualdad y la desconfianza en las instituciones.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">F. Principales Características de la Novela</h3>
+                    <div class="characteristics-list">
+                        <ul>
+                            <li>
+                                <strong>Narrador inusual y perspectiva innovadora</strong>
+                                La historia está contada desde la voz de un gato llamado Freddie Freeloader (nombre tomado de un tema de Miles Davis). Esta elección rompe con la narración tradicional y permite una mirada crítica, poética y distante de la sociedad humana.
+                            </li>
+                            <li>
+                                <strong>Crítica social y desencanto</strong>
+                                Refleja la decadencia moral y social de la Costa Rica contemporánea. Se denuncia la violencia, pobreza, contaminación ambiental, corrupción y el abandono de valores humanos.
+                            </li>
+                            <li>
+                                <strong>Intertextualidad cultural y artística</strong>
+                                Toma referencias del jazz (Miles Davis, Coltrane, Monk) como un lenguaje de libertad y resistencia. Incluye alusiones literarias, filosóficas y bíblicas que enriquecen la narración.
+                            </li>
+                            <li>
+                                <strong>Lenguaje poético y experimental</strong>
+                                Se mezcla lo narrativo con lo lírico. Uso de metáforas, imágenes y un ritmo musical que recuerda la improvisación del jazz.
+                            </li>
+                            <li>
+                                <strong>Visión marginal y empatía con lo excluido</strong>
+                                El narrador-gato y otros personajes representan seres al margen de la sociedad (niños de la calle, mendigos, animales).
+                            </li>
+                            <li>
+                                <strong>Humanismo y espiritualidad</strong>
+                                Aunque predomina el desencanto, también hay un llamado a la esperanza, solidaridad y compasión.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="decorative-line"></div>
+
+            <!-- Segunda Sección -->
+            <section class="section">
+                <h2 class="section-title">Segunda Sección: Análisis Contextual</h2>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">A. Reseña de la Generación Literaria</h3>
+                    <div class="text">
+                        <p>La literatura costarricense de las últimas décadas del siglo XX y principios del XXI estuvo marcada por una profunda ruptura con el optimismo social de épocas anteriores. Entre 1980 y 2015 surge la llamada Generación del desencanto, un grupo de autores que, en lugar de idealizar la nación, se dedicó a mostrar sus fisuras: la desigualdad, la corrupción política, la pérdida de valores y el abandono de los sectores más vulnerables.</p>
+                        
+                        <p>Dentro de este panorama, Fernando Contreras se consolida como una de las voces más representativas. En su novela <em>Cierto azul</em> (2009), el autor nos invita a mirar a Costa Rica desde una perspectiva poco habitual: los ojos de un gato narrador, testigo de la vida urbana y de las contradicciones sociales que marcan al país.</p>
+                        
+                        <p>La obra refleja con nitidez varios rasgos de la identidad costarricense. En el lenguaje, Contreras utiliza un español popular y cercano, lleno de expresiones coloquiales propias del habla urbana josefina. Este registro convive con un estilo poético inspirado en el jazz, lo que no solo enriquece la narración, sino que también representa la diversidad cultural del país.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">B. Realismo Social y Posvanguardia</h3>
+                    <div class="text">
+                        <p>Fernando Contreras Castro destaca en la literatura costarricense contemporánea por su integración del realismo social con elementos de la posvanguardia. En su novela <em>Cierto azul</em> (2009), publicada por Editorial El Legado, el autor utiliza una narrativa que combina la crítica social con innovadoras técnicas literarias propias de la posvanguardia centroamericana.</p>
+                        
+                        <p>La novela se caracteriza por incorporar metáforas visuales y musicales, especialmente el jazz, que funcionan como símbolos de libertad e improvisación, permitiendo una reflexión crítica sobre las estructuras sociales y la marginalización en la sociedad neoliberal actual (Arias Sánchez, 2021).</p>
+                        
+                        <p>Además, <em>Cierto azul</em> representa una visión crítica del discurso utópico del progreso neoliberal, situándose en el contexto de la literatura centroamericana que busca representar las experiencias sociales y traumáticas a través de nuevos lenguajes narrativos.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">C. Desarrollo, Aportes e Importancia del Autor</h3>
+                    
+                    <!-- Área para imagen del autor -->
+                    <div class="image-placeholder portrait">
+                        <div class="image-placeholder-text">
+                            <img src="./img/imagen2.jpg" alt="imagen2" style="height: 250px; width: auto;">
+                        </div>
+                    </div>
+                    
+                    <div class="text">
+                        <p>Fernando Contreras se consolidó como una de las voces más representativas de la Generación del Desencanto al proponer una narrativa innovadora que desafía las convenciones realistas y explora la marginalidad desde perspectivas inéditas. Su obra <em>Cierto Azul</em> (2009) ejemplifica este aporte mediante el uso de un narrador no humano —un gato— que reflexiona sobre la libertad, la exclusión y la solidaridad, articulando un discurso crítico hacia las jerarquías sociales.</p>
+                        
+                        <p>Esta estrategia estética, que combina humor, lirismo y reflexión filosófica, redefine la relación entre literatura y realidad, situando la voz narrativa en territorios liminales donde la norma se subvierte (Contreras, 2009). Además, Contreras introduce en la narrativa costarricense una dimensión simbólica basada en el jazz como metáfora de improvisación y supervivencia, lo que lo vincula con una estética posmoderna caracterizada por la fragmentación y la polifonía (Martínez, 2015).</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">D. Rasgos de la Identidad Costarricense</h3>
+                
+                    
+                    <div class="text">
+                        <p>En cuanto al lenguaje y vocabulario, la obra rescata el español costarricense cotidiano, con expresiones coloquiales que aportan cercanía y autenticidad. El habla de los sectores marginales, en especial los niños de la calle, convive con un registro poético–musical inspirado en el jazz, lo que evidencia la diversidad cultural de la nación y la riqueza de sus formas de comunicación.</p>
+                        
+                        <p>Las costumbres y tradiciones urbanas también tienen un lugar central. San José aparece retratada en su esencia: calles bulliciosas, plazas, bares y vendedores ambulantes forman parte del paisaje. La música, y particularmente el jazz, actúa como un elemento cultural alternativo que se superpone al ambiente urbano, aportando una atmósfera de bohemia y resistencia.</p>
+                        
+                        <p>En el plano de las creencias y valores, se percibe la influencia persistente del catolicismo, aunque muchas veces cuestionada o en decadencia. La novela contrasta valores humanos como la solidaridad y la compasión frente a la indiferencia social, y plantea una crítica a la erosión del ideal costarricense de paz, democracia e igualdad.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">E. Presencia de la Historia Costarricense</h3>
+                    <div class="text">
+                        <p>La tradición costarricense ha incorporado distintos momentos históricos en su literatura. La etapa colonial y la sociedad virreinal aparecen en crónicas historiográficas-literarias como <em>Crónicas coloniales</em> (Fernández Guardia, 2018/1921). Para la época prehispánica, la crítica reciente advierte que, entre 1885 y 1940, muchos relatos usaron al indígena como "alegoría arqueológica" más que como voz propia.</p>
+                        
+                        <p>En ese marco, <em>Cierto azul</em> (2009) no historiciza colonia o independencia; más bien representa el presente urbano josefino con sensibilidad social (niñez en vulnerabilidad, educación alternativa) y procedimientos posvanguardistas (narrador no humano, intermedialidad con el jazz). La reseña editorial subraya la crianza del niño "al margen de los aparatos educativos", mientras la nota de prensa universitaria sitúa la obra en la calle y en clave de fábula contemporánea.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">F. Sinopsis de la Novela</h3>
+                    
+                    <!-- Área para imagen relacionada con la novela -->
+                    <div class="image-placeholder" style="height: 350px; width: auto;">
+                        <div class="image-placeholder-text">
+                            <img src="./img/imagen3.jpg" alt="imagen3" >
+                        </div>
+                    </div>
+                    
+                    <div class="text">
+                        <p>Narrada por Freddie Freeloader, un gato callejero con alma de jazzista, la novela nos sumerge en la vida de un sexteto felino que habita en el cielorraso del Mercado Central de San José. Su existencia, regida por la libertad y la improvisación, da un vuelco cuando encuentran a Arturo, un niño ciego y abandonado en la calle.</p>
+                        
+                        <p>En un acto de compasión, deciden adoptarlo y educarlo bajo sus propios términos, enseñándole a navegar el mundo a través de la confianza, el instinto y los ritmos del jazz. En este atípico hogar, Arturo no solo aprende a sobrevivir, sino que es "elegido" por un instrumento: la trompeta, que se convierte en su verdadera voz.</p>
+                        
+                        <p>Bajo la tutela de su familia felina, Arturo se transforma en un músico excepcional, cuya habilidad conmueve a quienes lo escuchan en las calles de la ciudad. La historia culmina con su inevitable partida, un rito de paso que representa el triunfo de su crianza basada en la libertad, pero que deja a sus mentores con la agridulce sensación del nido vacío.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">G. Perfil Completo de los Personajes</h3>
+                    <div class="character">
+                        <div class="character-name">Freddie Freeloader (Narrador)</div>
+                        Es la voz de la historia; un gato callejero y contrabajista cuyo mundo se rige por la libertad y la filosofía del jazz. Su rol es fundamental al encontrar y acoger a Arturo, sirviendo como guía a través de esta extraordinaria crianza.
+                    </div>
+                    
+                    <div class="character">
+                        <div class="character-name">Arturo</div>
+                        El personaje central, un niño ciego y abandonado que es adoptado por el Sexteto. Su arco narrativo se enfoca en su transformación de una víctima de las circunstancias a un virtuoso trompetista, encarnando la lección de libertad al partir para forjar su propio camino como músico callejero.
+                    </div>
+                    
+                    <div class="character">
+                        <div class="character-name">El Sexteto</div>
+                        La familia elegida y comunidad central de la novela. Este grupo de gatos músicos incluye: Julio (trompetista), Valentina (pianista y cantante), Paquito (saxofonista tenor), Max (baterista), Adri (saxofonista alto), y Telonio (segundo pianista).
+                    </div>
+                    
+                    <div class="character">
+                        <div class="character-name">Freddie Freeloader (El Abuelo)</div>
+                        La figura mítica y fuente de la sabiduría en la novela. Originario del club de jazz Birdland en Nueva York, sus "lecciones de jazz" establecen los temas de la música como resistencia y libertad, formando la base filosófica de la historia.
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">H. Descripción de la Costa Rica dentro de la Obra</h3>
+                    
+                    
+                    
+                    <div class="text">
+                        <p>La obra <em>Cierto Azul</em> de Fernando Contreras sitúa su narrativa en una Costa Rica contemporánea marcada por profundas transformaciones sociales y políticas ocurridas entre finales del siglo XX e inicios del XXI. El relato se desarrolla en espacios urbanos marginales —calles, mercados y techos— que reflejan la desigualdad social, la exclusión y la crisis de valores en un país que, pese a su estabilidad democrática, enfrenta problemas derivados de la pobreza y la inequidad.</p>
+                        
+                        <p>La época representada evidencia un contraste entre el imaginario de una Costa Rica pacífica y la realidad de la violencia estructural hacia los sectores vulnerables, como la niñez en abandono y la población en condición de calle. Desde el plano histórico y político, el periodo al que alude la obra coincide con la era posterior a la crisis económica de los años 80, que provocó ajustes estructurales y el debilitamiento del Estado benefactor, incrementando la marginalidad urbana.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">I. Problemas y Denuncias Sociales</h3>
+                    <div class="text">
+                        <p>En <em>Cierto Azul</em>, Fernando Contreras nos ofrece mucho más que una historia contada desde la mirada de un narrador felino; nos invita a mirar la sociedad costarricense con ojos extraños, incómodos, capaces de desnudar lo que a veces preferimos ignorar. A través de esta peculiar voz, la novela se convierte en un espacio de denuncia social y en un espejo de la época.</p>
+                        
+                        <p>Uno de los principales problemas que emergen en el relato es la deshumanización en medio de la modernidad. La violencia, la indiferencia hacia los más vulnerables y la corrupción de los valores éticos aparecen como síntomas de una sociedad en crisis. Contreras retrata el consumismo, la pérdida de sensibilidad hacia el entorno y la explotación de los animales como una metáfora de la explotación misma entre los seres humanos.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">J. Principales Mensajes para el Pueblo Costarricense</h3>
+                    <div class="text">
+                        <p>La novela no se queda únicamente en la crítica, sino que también transmite mensajes claros. Contreras parece recordarnos que la literatura puede ser un espacio para cuestionar la realidad y recuperar la empatía. Su obra invita a reflexionar sobre la importancia de la dignidad, el respeto a la vida y la necesidad de volver a conectar con valores humanos esenciales frente al vacío del progreso material.</p>
+                        
+                        <p>Para el lector costarricense, el mensaje es doble: por un lado, reconocer las sombras de nuestra sociedad contemporánea; por otro, asumir la responsabilidad de no repetirlas y de construir un futuro más consciente y solidario. En última instancia, <em>Cierto Azul</em> funciona como una advertencia y un llamado. Nos dice que el desencanto no debe convertirse en resignación, sino en un impulso crítico para transformar aquello que nos limita.</p>
+                        
+                        <div class="quote">
+                            "Así, la voz del narrador se convierte en un grito que interpela al lector costarricense y lo invita a no perder de vista lo esencial."
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bibliografía -->
+            <section class="bibliography">
+                <h2 class="bibliography-title">Bibliografía</h2>
+                
+                <div class="bibliography-entry">
+                    Arias Sánchez, G. (2021). La relación de la música en dos novelas costarricenses: <em>Cierto azul</em> de Fernando Contreras Castro y <em>Cómo ríe la luna</em> de Vernor Muñoz. <em>Nuevas Poligrafías</em>, <em>4</em>, 139–157. https://doi.org/10.22201/ffyl.nuevaspoligrafias.2021.4.1310
+                </div>
+                
+                <div class="bibliography-entry">
+                    Barthes, R. (1987). <em>El susurro del lenguaje: Más allá de la palabra y la escritura</em>. Paidós.
+                </div>
+                
+                <div class="bibliography-entry">
+                    Carvajal, Y. A. (2021). Tradición grecolatina en la novela costarricense <em>Los peor</em> de Fernando Contreras Castro: Recepción del mito del cíclope Polifemo. <em>Káñina</em>, <em>45</em>(2), 73–100. https://revistas.ucr.ac.cr/index.php/kanina/article/view/47186
+                </div>
+                
+                <div class="bibliography-entry">
+                    Contreras Castro, F. (2009). <em>Cierto azul</em>. Editorial Costa Rica.
+                </div>
+                
+                <div class="bibliography-entry">
+                    Coto-Rivel, S. (2020). Centroamérica, una utopía de Carlos Gagini contra el Imperio. <em>Amérika. Mémoires, identités, territoires</em>, (22). https://doi.org/10.4000/amerika.11512
+                </div>
+                
+                <div class="bibliography-entry">
+                    Cuvardic-García, D. (2020). Biopolítica y escasez alimentaria en las plantaciones bananeras: <em>Mamita Yunai</em> (1941), <em>Bananos</em> (1942) y <em>Prisión verde</em> (1950). <em>Revista de Filología y Lingüística de la Universidad de Costa Rica</em>, <em>46</em>(2). https://www.scielo.sa.cr/scielo.php?script=sci_arttext&pid=S2215-24582020000200001
+                </div>
+                
+                <div class="bibliography-entry">
+                    Martínez, G. (2015). <em>Narrativas de la fragmentación: Literatura y posmodernidad en América Latina</em>. Fondo Editorial.
+                </div>
+                
+                <div class="bibliography-entry">
+                    Montero Rodríguez, S. (2003). El debate modernidad/posmodernidad y la literatura costarricense finisecular: Una lectura de <em>Cruz de olvido</em> de Carlos Cortés. <em>InterSedes</em>, <em>4</em>(6), 175–199. https://revistas.ucr.ac.cr/index.php/intersedes/article/view/844
+                </div>
+                
+                <div class="bibliography-entry">
+                    Pozuelo Yvancos, J. M. (2010). <em>Teoría de la literatura</em>. Cátedra.
+                </div>
+                
+                <div class="bibliography-entry">
+                    Quesada Soto, Á. (2000). La narrativa costarricense del último tercio de siglo. <em>Letras (UNA)</em>, <em>32</em>, 17–43. https://www.revistas.una.ac.cr/index.php/letras/article/view/3681
+                </div>
+                
+                <div class="bibliography-entry">
+                    Rojas, M., & Ovares, F. (1995). <em>100 años de literatura costarricense</em>. Farben–Grupo Editorial Norma.
+                </div>
+                
+                <div class="bibliography-entry">
+                    Universidad de Costa Rica. (2009, diciembre 7). La libertad, los gatos y un cierto azul. <em>Web UCR</em>. https://www.ucr.ac.cr/noticias/2009/12/07/la-libertad-los-gatos-y-un-cierto-azul.html
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
