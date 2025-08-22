@@ -235,6 +235,12 @@
             border-radius: 10px;
             position: relative;
             overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .image-placeholder:hover {
+            background: #f0f4f8;
+            border-color: #1e3c72;
         }
         
         .image-placeholder-text {
@@ -243,6 +249,11 @@
             font-weight: bold;
             text-align: center;
             padding: 20px;
+            transition: color 0.3s ease;
+        }
+        
+        .image-placeholder:hover .image-placeholder-text {
+            color: #1e3c72;
         }
         
         .image-placeholder.large {
@@ -272,6 +283,12 @@
             border-radius: 10px;
             position: relative;
             z-index: 3;
+            transition: all 0.3s ease;
+        }
+        
+        .header-image:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.7);
         }
         
         .header-image-text {
@@ -280,6 +297,11 @@
             font-weight: bold;
             text-align: center;
             opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .header-image:hover .header-image-text {
+            opacity: 1;
         }
         
         @media print {
@@ -309,6 +331,8 @@
             box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
             transition: all 0.3s ease;
             z-index: 1000;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
         
         .export-button:hover {
@@ -317,23 +341,299 @@
             box-shadow: 0 6px 20px rgba(30, 60, 114, 0.4);
         }
         
-        /* Responsive */
-        @media (max-width: 768px) {
+        .export-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(30, 60, 114, 0.3);
+        }
+        
+        /* Responsive para tablets */
+        @media (max-width: 1024px) {
             .container {
                 max-width: 100%;
-                margin: 0;
+                margin: 0 10px;
             }
             
             .content {
-                padding: 20px;
+                padding: 30px;
             }
             
             .header {
-                padding: 20px;
+                padding: 25px;
             }
             
             .title {
-                font-size: 20pt;
+                font-size: 24pt;
+            }
+            
+            .subtitle {
+                font-size: 16pt;
+            }
+        }
+        
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            body {
+                font-size: 10pt;
+                background: white;
+            }
+            
+            .container {
+                max-width: 100%;
+                margin: 0;
+                box-shadow: none;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .university {
+                font-size: 10pt;
+                letter-spacing: 0.5px;
+                margin-bottom: 8px;
+            }
+            
+            .title {
+                font-size: 18pt;
+                margin: 10px 0;
+                line-height: 1.2;
+            }
+            
+            .subtitle {
+                font-size: 14pt;
+                margin: 8px 0;
+            }
+            
+            .date {
+                font-size: 10pt;
+                margin-top: 15px;
+            }
+            
+            .section {
+                margin-bottom: 25px;
+            }
+            
+            .section-title {
+                font-size: 16pt;
+                margin-bottom: 15px;
+                padding-bottom: 8px;
+                letter-spacing: 0.5px;
+            }
+            
+            .subsection {
+                margin-bottom: 20px;
+            }
+            
+            .subsection-title {
+                font-size: 12pt;
+                margin-bottom: 12px;
+                padding-left: 10px;
+            }
+            
+            .text {
+                font-size: 10pt;
+                padding: 0 5px;
+                text-align: left;
+            }
+            
+            .text p {
+                margin-bottom: 10pt;
+            }
+            
+            .quote {
+                padding: 15px;
+                margin: 15px 0;
+                font-size: 9pt;
+            }
+            
+            .characteristics-list {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .characteristics-list li {
+                margin-bottom: 12px;
+                padding: 8px;
+            }
+            
+            .characteristics-list strong {
+                font-size: 10pt;
+            }
+            
+            .character {
+                padding: 12px;
+                margin: 8px 0;
+            }
+            
+            .character-name {
+                font-size: 10pt;
+                margin-bottom: 6px;
+            }
+            
+            .bibliography {
+                padding: 20px 15px;
+            }
+            
+            .bibliography-title {
+                font-size: 14pt;
+                margin-bottom: 15px;
+            }
+            
+            .bibliography-entry {
+                font-size: 9pt;
+                margin-bottom: 10pt;
+                padding-left: 18pt;
+                text-indent: -18pt;
+                line-height: 1.4;
+            }
+            
+            .decorative-line {
+                margin: 15px 0;
+            }
+            
+            .export-button {
+                top: 10px;
+                right: 10px;
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+            
+            /* Imágenes responsive */
+            .image-placeholder {
+                height: 150px;
+                margin: 15px 0;
+            }
+            
+            .image-placeholder.large {
+                height: 200px;
+            }
+            
+            .image-placeholder.small {
+                height: 120px;
+            }
+            
+            .image-placeholder.portrait {
+                height: 180px;
+                max-width: 250px;
+            }
+            
+            .header-image {
+                height: 120px;
+                margin: 15px 0;
+            }
+            
+            .image-placeholder-text, .header-image-text {
+                font-size: 12px;
+                padding: 15px;
+            }
+        }
+        
+        /* Responsive para móviles pequeños */
+        @media (max-width: 480px) {
+            body {
+                font-size: 9pt;
+            }
+            
+            .content {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 15px 10px;
+            }
+            
+            .university {
+                font-size: 9pt;
+            }
+            
+            .title {
+                font-size: 16pt;
+                word-break: break-word;
+            }
+            
+            .subtitle {
+                font-size: 12pt;
+            }
+            
+            .section-title {
+                font-size: 14pt;
+                word-break: break-word;
+            }
+            
+            .subsection-title {
+                font-size: 11pt;
+                padding-left: 8px;
+            }
+            
+            .text {
+                font-size: 9pt;
+                padding: 0;
+            }
+            
+            .quote {
+                padding: 10px;
+                font-size: 8pt;
+            }
+            
+            .characteristics-list {
+                padding: 10px;
+            }
+            
+            .characteristics-list li {
+                padding: 6px;
+                font-size: 8pt;
+            }
+            
+            .character {
+                padding: 8px;
+            }
+            
+            .bibliography {
+                padding: 15px 10px;
+            }
+            
+            .bibliography-entry {
+                font-size: 8pt;
+                padding-left: 15pt;
+                text-indent: -15pt;
+            }
+            
+            .export-button {
+                position: static;
+                width: 100%;
+                margin: 10px;
+                border-radius: 5px;
+            }
+            
+            /* Imágenes para móviles pequeños */
+            .image-placeholder {
+                height: 120px;
+            }
+            
+            .image-placeholder.large {
+                height: 150px;
+            }
+            
+            .image-placeholder.small {
+                height: 100px;
+            }
+            
+            .image-placeholder.portrait {
+                height: 140px;
+                max-width: 200px;
+            }
+            
+            .header-image {
+                height: 100px;
+            }
+            
+            .image-placeholder-text, .header-image-text {
+                font-size: 10px;
+                padding: 10px;
             }
         }
         
@@ -424,7 +724,7 @@
     </style>
 </head>
 <body>
-    <button class="export-button" onclick="window.print()">📄 Exportar PDF</button>
+    <button class="export-button" onclick="exportToPDF()">📄 Exportar PDF</button>
     
     <div class="container">
         <!-- Header -->
@@ -717,5 +1017,65 @@
             </section>
         </main>
     </div>
+
+    <script>
+        function exportToPDF() {
+            // Preparar el documento para impresión
+            document.body.style.background = 'white';
+            
+            // Mostrar mensaje de preparación en móviles
+            if (window.innerWidth <= 768) {
+                const button = document.querySelector('.export-button');
+                const originalText = button.innerHTML;
+                button.innerHTML = '⏳ Preparando...';
+                button.style.backgroundColor = '#666';
+                
+                setTimeout(() => {
+                    window.print();
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.style.backgroundColor = '#1e3c72';
+                    }, 1000);
+                }, 500);
+            } else {
+                window.print();
+            }
+        }
+        
+        // Optimización para móviles
+        document.addEventListener('DOMContentLoaded', function() {
+            // Prevenir zoom en inputs (aunque no hay inputs, es una buena práctica)
+            const viewport = document.querySelector('meta[name=viewport]');
+            if (viewport) {
+                viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+            }
+            
+            // Mejorar el rendimiento en móviles
+            if ('serviceWorker' in navigator && window.innerWidth <= 768) {
+                // Agregar smooth scrolling
+                document.documentElement.style.scrollBehavior = 'smooth';
+            }
+            
+            // Optimizar imágenes placeholder para touch
+            const imagePlaceholders = document.querySelectorAll('.image-placeholder, .header-image');
+            imagePlaceholders.forEach(placeholder => {
+                placeholder.addEventListener('touchstart', function(e) {
+                    this.style.transform = 'scale(0.98)';
+                }, { passive: true });
+                
+                placeholder.addEventListener('touchend', function(e) {
+                    this.style.transform = 'scale(1)';
+                }, { passive: true });
+            });
+        });
+        
+        // Detectar orientación en móviles
+        window.addEventListener('orientationchange', function() {
+            setTimeout(function() {
+                window.scrollTo(0, 0);
+            }, 500);
+        });
+    </script>
 </body>
 </html>
